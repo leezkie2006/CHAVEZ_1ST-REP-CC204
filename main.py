@@ -1,16 +1,27 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+def build_array(full_name):
+    """Keep letters only, discard duplicates and symbols."""
+    unsorted = []
+    for ch in full_name.upper():
+        if ch.isalpha() and ch not in unsorted:
+            unsorted.append(ch)
+    return unsorted
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+def bubble_sort(arr):
+    arr = arr[:]                      # copy so the original stays unsorted
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
+if __name__ == "__main__":
+    full_name = "Jhon Lee Talledo Chavez"
+
+    unsorted_array = build_array(full_name)
+    sorted_array = bubble_sort(unsorted_array)
+
+    print("Unsorted:", unsorted_array)
+    print("Sorted  :", sorted_array)
